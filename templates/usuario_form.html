@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.nome.label }} {{ form.nome(class="form-control") }}</div>
+  <div class="mb-3">{{ form.email.label }} {{ form.email(class="form-control") }}</div>
+  <div class="mb-3">{{ form.cargo.label }} {{ form.cargo(class="form-select") }}</div>
+  <div class="mb-3">{{ form.setor.label }} {{ form.setor(class="form-control") }}</div>
+  <div class="mb-3">{{ form.senha.label }} {{ form.senha(class="form-control") }}</div>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+  <a class="btn btn-secondary" href="{{ url_for('lista_usuarios') }}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Usuários{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Usuários</h2>
+  {% if current_user.cargo == 'Administrador' %}
+    <a class="btn btn-success" href="{{ url_for('novo_usuario') }}">Novo Usuário</a>
+  {% endif %}
+</div>
+
+<table class="table table-striped mt-3">
+  <thead><tr><th>Nome</th><th>E-mail</th><th>Cargo</th><th>Setor</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for u in usuarios %}
+    <tr>
+      <td>{{ u.nome }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.cargo }}</td>
+      <td>{{ u.setor }}</td>
+      <td>
+        {% if current_user.cargo == 'Administrador' %}
+          <a class="btn btn-sm btn-primary" href="{{ url_for('editar_usuario', usuario_id=u.id) }}">Editar</a>
+          <form style="display:inline" method="post" action="{{ url_for('excluir_usuario', usuario_id=u.id) }}">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Confirma exclusão?')">Excluir</button>
+          </form>
+          <form style="display:inline" method="post" action="{{ url_for('reset_senha', usuario_id=u.id) }}">
+            <button class="btn btn-sm btn-warning">Redefinir Senha</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

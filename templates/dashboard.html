@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row">
+  <div class="col-md-4"><div class="card p-3"><h5>Usuários</h5><p>{{ total_usuarios }}</p></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Máquinas</h5><p>{{ total_maquinas }}</p></div></div>
+  <div class="col-md-4"><div class="card p-3"><h5>Em manutenção</h5><p>{{ maquinas_em_manut }}</p></div></div>
+</div>
+{% endblock %}

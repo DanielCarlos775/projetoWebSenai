@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">{{ form.nome.label }} {{ form.nome(class="form-control") }}</div>
+  <div class="mb-3">{{ form.codigo_identificacao.label }} {{ form.codigo_identificacao(class="form-control") }}</div>
+  <div class="mb-3">{{ form.setor.label }} {{ form.setor(class="form-select") }}</div>
+  <div class="mb-3">{{ form.status.label }} {{ form.status(class="form-select") }}</div>
+  <div class="mb-3">{{ form.data_aquisicao.label }} {{ form.data_aquisicao(class="form-control") }}</div>
+  <div class="mb-3">{{ form.responsaveis_field.label }} {{ form.responsaveis_field(class="form-select", multiple=True) }}</div>
+  <button class="btn btn-primary" type="submit">Salvar</button>
+  <a class="btn btn-secondary" href="{{ url_for('lista_maquinas') }}">Cancelar</a>
+</form>
+{% endblock %}

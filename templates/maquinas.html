@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Máquinas{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Máquinas</h2>
+  <a class="btn btn-success" href="{{ url_for('nova_maquina') }}">Nova Máquina</a>
+</div>
+
+<table class="table table-striped mt-3">
+  <thead><tr><th>Nome</th><th>Código</th><th>Setor</th><th>Status</th><th>Aquisição</th><th>Responsáveis</th><th>Ações</th></tr></thead>
+  <tbody>
+    {% for m in maquinas %}
+    <tr>
+      <td>{{ m.nome }}</td>
+      <td>{{ m.codigo_identificacao }}</td>
+      <td>{{ m.setor }}</td>
+      <td>{{ m.status }}</td>
+      <td>{{ m.data_aquisicao or '-' }}</td>
+      <td>
+        {% for u in m.responsaveis %}
+          <span class="badge bg-secondary">{{ u.nome }}</span>
+        {% else %}
+          <span>-</span>
+        {% endfor %}
+      </td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('editar_maquina', maquina_id=m.id) }}">Editar</a>
+        <form style="display:inline" method="POST" action="{{ url_for('excluir_maquina', maquina_id=m.id) }}">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Confirma exclusão da máquina?')">Excluir</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

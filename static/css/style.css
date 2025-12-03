@@ -1,0 +1,5 @@
+body {
+  background: #f7fafc;
+}
+.navbar-brand { font-weight: bold; }
+.container .card { min-height: 100px; }
